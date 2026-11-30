@@ -45,7 +45,7 @@ public class  Program
     private static string AntiForgeryToken(IAntiforgery antiforgery, HttpContext httpContext)
     {
         var tokens = antiforgery.GetAndStoreTokens(httpContext);
-        return $"""<input type = "hidden" name = "{tokens.FormFieldName}" values = "{tokens.RequestToken}"> """;
+        return $"""<input type = "hidden" name = "{tokens.FormFieldName}" value = "{tokens.RequestToken}"> """;
     }
         
     private static IResult Index(PageRenderer pages, IVegetableRepository Repository, IAntiforgery antiforgery, HttpContext httpContext)
@@ -142,5 +142,5 @@ public class  Program
         return pages.NotFound($"Овоч з id={id} не знайдено");
 
     return Results.Redirect("/");
-}
+    }
 }
